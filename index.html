@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control | Reny Beauty Shop</title>
+    <link rel="stylesheet" href="estilos.css">
+    <!-- Librería jQuery (CDN oficial) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Librería Chart.js para gráficos interactivos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Encabezado principal -->
+    <header>
+        <div class="contenedor-header">
+            <div class="logo-area">
+                <h1>Reny Beauty Shop</h1>
+                <span class="badge-admin">Panel Administrativo</span>
+            </div>
+            <nav aria-label="Menú del panel">
+                <ul>
+                    <li><a href="#resumen" class="nav-link activo" data-seccion="resumen">Resumen y Gráficos</a></li>
+                    <li><a href="#inventario" class="nav-link" data-seccion="inventario">Inventario</a></li>
+                    <li><a href="#equipo" class="nav-link" data-seccion="equipo">Rendimiento Equipo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Barra de herramientas: Eventos de teclado (keyup / keydown) -->
+        <section class="barra-herramientas">
+            <div class="buscador-box">
+                <label for="buscador-tabla"><strong>Buscar producto o colaborador:</strong></label>
+                <input 
+                    type="text" 
+                    id="buscador-tabla" 
+                    placeholder="Escribe para filtrar (Esc para limpiar)..."
+                    autocomplete="off">
+            </div>
+            <div class="info-teclado">
+                <small id="estado-tecla">Atajos: <strong>Ctrl + B</strong> (buscar) | <strong>Esc</strong> (limpiar búsqueda)</small>
+            </div>
+        </section>
+
+        <!-- Tarjetas de métricas clave (KPIs) -->
+        <section id="kpis" class="grid-kpis">
+            <article class="tarjeta-kpi" data-detalle="Meta mensual superada en +12% gracias a la línea de perfumes árabes.">
+                <h3>Ventas del Mes</h3>
+                <p class="valor-kpi">$48,500 MXN</p>
+                <span class="tendencia positiva">▲ +12.4% vs mes anterior</span>
+            </article>
+            <article class="tarjeta-kpi" data-detalle="60% Perfumería | 20% Maquillaje | 10% Skincare | 10% Accesorios.">
+                <h3>Categoría Líder</h3>
+                <p class="valor-kpi">Perfumería (60%)</p>
+                <span class="tendencia">284 unidades vendidas</span>
+            </article>
+            <article class="tarjeta-kpi" data-detalle="Revisar stock bajo en sueros faciales y labiales mate.">
+                <h3>Stock Total</h3>
+                <p class="valor-kpi">342 pzas</p>
+                <span class="tendencia alerta">● 2 alertas de reorden</span>
+            </article>
+            <article class="tarjeta-kpi" data-detalle="Calificación promedio de atención en tienda física y envíos web.">
+                <h3>Satisfacción</h3>
+                <p class="valor-kpi">4.9 / 5.0</p>
+                <span class="tendencia positiva">▲ 98% clientes satisfechos</span>
+            </article>
+        </section>
+
+        <!-- Mensaje dinámico que cambia con hover en tarjetas KPI -->
+        <div id="tooltip-kpi" class="tooltip-info">
+            Pasa el cursor sobre una tarjeta superior para ver detalles rápidos.
+        </div>
+
+        <!-- Vista 1: Resumen y Gráficos Interactivos -->
+        <section id="resumen" class="vista-panel">
+            <div class="encabezado-seccion">
+                <h2>Análisis Visual de Ventas</h2>
+                <button class="btn-toggle" data-target="#contenedor-graficos">Ocultar / Mostrar Gráficos</button>
+            </div>
+
+            <div id="contenedor-graficos" class="grid-graficos">
+                <div class="tarjeta-grafico">
+                    <h3>Distribución de Ventas por Categoría</h3>
+                    <canvas id="graficoVentas"></canvas>
+                </div>
+                <div class="tarjeta-grafico">
+                    <h3>Crecimiento Mensual (MXN)</h3>
+                    <canvas id="graficoMensual"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista 2: Inventario -->
+        <section id="inventario" class="vista-panel">
+            <div class="encabezado-seccion">
+                <h2>Control de Inventario (UEPS)</h2>
+                <button class="btn-toggle" data-target="#bloque-inventario">Ocultar / Mostrar Tabla</button>
+            </div>
+
+            <div id="bloque-inventario" class="tabla-responsiva">
+                <table id="tabla-inventario">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Stock</th>
+                            <th>Precio Unit.</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PERF-01</td>
+                            <td>Perfume Árabe Oud & Vainilla 100ml</td>
+                            <td>Perfumería</td>
+                            <td>18</td>
+                            <td>$1,450 MXN</td>
+                            <td><span class="estado ok">Óptimo</span></td>
+                        </tr>
+                        <tr>
+                            <td>PERF-02</td>
+                            <td>Fragancia Gourmand Dulce 50ml</td>
+                            <td>Perfumería</td>
+                            <td>24</td>
+                            <td>$890 MXN</td>
+                            <td><span class="estado ok">Óptimo</span></td>
+                        </tr>
+                        <tr>
+                            <td>MAQ-01</td>
+                            <td>Paleta de Sombras Tonos Otoño</td>
+                            <td>Maquillaje</td>
+                            <td>9</td>
+                            <td>$480 MXN</td>
+                            <td><span class="estado bajo">Stock Bajo</span></td>
+                        </tr>
+                        <tr>
+                            <td>SKIN-01</td>
+                            <td>Suero Facial Ácido Hialurónico</td>
+                            <td>Skincare</td>
+                            <td>6</td>
+                            <td>$520 MXN</td>
+                            <td><span class="estado bajo">Stock Bajo</span></td>
+                        </tr>
+                        <tr>
+                            <td>ACC-01</td>
+                            <td>Plancha Alaciadora Cerámica</td>
+                            <td>Accesorios</td>
+                            <td>14</td>
+                            <td>$950 MXN</td>
+                            <td><span class="estado ok">Óptimo</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Vista 3: Rendimiento de Empleados -->
+        <section id="equipo" class="vista-panel">
+            <div class="encabezado-seccion">
+                <h2>Rendimiento del Equipo</h2>
+                <button class="btn-toggle" data-target="#bloque-equipo">Ocultar / Mostrar Tabla</button>
+            </div>
+
+            <div id="bloque-equipo" class="tabla-responsiva">
+                <table id="tabla-equipo">
+                    <thead>
+                        <tr>
+                            <th>Colaborador</th>
+                            <th>Rol</th>
+                            <th>Ventas Generadas</th>
+                            <th>Meta Mensual</th>
+                            <th>Cumplimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Renata Sánchez</td>
+                            <td>Dirección y Ventas Web</td>
+                            <td>$24,800 MXN</td>
+                            <td>$20,000 MXN</td>
+                            <td><span class="estado ok">124%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sergio González</td>
+                            <td>Logística y E-commerce</td>
+                            <td>$13,200 MXN</td>
+                            <td>$12,000 MXN</td>
+                            <td><span class="estado ok">110%</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sofía Morales</td>
+                            <td>Atención Tienda Física</td>
+                            <td>$10,500 MXN</td>
+                            <td>$10,000 MXN</td>
+                            <td><span class="estado ok">105%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>Reny Beauty Shop</strong> | Elaborado por Renata Sánchez - Tecnologías de la Información y Negocios Digitales</p>
+        <p>
+            <a href="https://www.renybeautyshop.com" target="_blank" rel="noopener noreferrer">Sitio Web Oficial</a> |
+            <a href="https://www.instagram.com/renatabeautyshop2026/" target="_blank" rel="noopener noreferrer">@renatabeautyshop2026</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

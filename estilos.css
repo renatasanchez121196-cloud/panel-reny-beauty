@@ -1,0 +1,342 @@
+/* Identidad de marca Reny Beauty Shop */
+:root {
+    --rosa-palo: #f8e8ea;
+    --rosa-suave: #f2d5d8;
+    --berenjena: #4a2545;
+    --violeta-oscuro: #32162e;
+    --dorado: #c59b47;
+    --texto-oscuro: #2d242c;
+    --blanco: #ffffff;
+    --verde: #2e7d32;
+    --verde-fondo: #e8f5e9;
+    --naranja: #c65d00;
+    --naranja-fondo: #fff3e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--rosa-palo);
+    color: var(--texto-oscuro);
+    line-height: 1.5;
+}
+
+/* Header */
+header {
+    background-color: var(--berenjena);
+    color: var(--blanco);
+    border-bottom: 3px solid var(--dorado);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.contenedor-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+header h1 {
+    color: var(--dorado);
+    font-size: 1.6rem;
+}
+
+.badge-admin {
+    background-color: var(--violeta-oscuro);
+    border: 1px solid var(--dorado);
+    color: var(--blanco);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover,
+nav a.activo {
+    background-color: var(--dorado);
+    color: var(--violeta-oscuro);
+    font-weight: bold;
+}
+
+/* Main */
+main {
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Barra de búsqueda */
+.barra-herramientas {
+    background-color: var(--blanco);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(74, 37, 69, 0.08);
+}
+
+.buscador-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 260px;
+}
+
+.buscador-box input {
+    flex: 1;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #cbb6c8;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.buscador-box input:focus {
+    outline: 2px solid var(--dorado);
+    border-color: var(--dorado);
+}
+
+.info-teclado {
+    color: #554753;
+}
+
+/* KPIs */
+.grid-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.tarjeta-kpi {
+    background-color: var(--blanco);
+    padding: 1.25rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--dorado);
+    box-shadow: 0 2px 8px rgba(74, 37, 69, 0.1);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-kpi:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(74, 37, 69, 0.18);
+}
+
+.tarjeta-kpi h3 {
+    font-size: 0.9rem;
+    color: #554753;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.valor-kpi {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--berenjena);
+    margin-bottom: 0.3rem;
+}
+
+.tendencia {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tendencia.positiva { color: var(--verde); }
+.tendencia.alerta { color: var(--naranja); }
+
+.tooltip-info {
+    background-color: var(--violeta-oscuro);
+    color: var(--blanco);
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Secciones del Panel */
+.vista-panel {
+    background-color: var(--blanco);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(74, 37, 69, 0.08);
+}
+
+.encabezado-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--rosa-suave);
+    padding-bottom: 0.75rem;
+}
+
+.encabezado-seccion h2 {
+    color: var(--berenjena);
+    font-size: 1.35rem;
+}
+
+.btn-toggle {
+    background-color: var(--berenjena);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.3s;
+}
+
+.btn-toggle:hover {
+    background-color: var(--violeta-oscuro);
+}
+
+/* Gráficos */
+.grid-graficos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-grafico {
+    background-color: #fdf9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--rosa-suave);
+}
+
+.tarjeta-grafico h3 {
+    text-align: center;
+    color: var(--berenjena);
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Tablas */
+.tabla-responsiva {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rosa-suave);
+}
+
+thead {
+    background-color: var(--berenjena);
+    color: var(--blanco);
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #fdf6f7;
+}
+
+.estado {
+    padding: 0.25rem 0.65rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.estado.ok {
+    background-color: var(--verde-fondo);
+    color: var(--verde);
+}
+
+.estado.bajo {
+    background-color: var(--naranja-fondo);
+    color: var(--naranja);
+}
+
+/* Footer */
+footer {
+    background-color: var(--violeta-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 3px solid var(--dorado);
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--dorado);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Diseño Responsivo */
+@media (max-width: 768px) {
+    .contenedor-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    .barra-herramientas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
